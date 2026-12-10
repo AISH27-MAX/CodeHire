@@ -19,38 +19,19 @@ const submissionSchema = new mongoose.Schema(
           ref: "Question",
           required: true,
         },
-        language: {
-          type: String,
-          required: true,
-          default: "javascript",
-        },
-        code: {
-          type: String,
-          required: true,
-        },
-        passedTestCases: {
-          type: Number,
-          default: 0,
-        },
-        totalTestCases: {
-          type: Number,
-          default: 0,
-        },
-        aiFeedback: {
-          timeComplexity: String,
-          spaceComplexity: String,
-          suggestions: String,
-        },
+        language: { type: String, required: true },
+        code: { type: String, required: true },
       },
     ],
-    score: {
-      type: Number,
-      default: 0,
-    },
+    score: { type: Number, default: 0 },
     status: {
       type: String,
-      enum: ["in-progress", "submitted", "evaluated"],
+      enum: ["in-progress", "submitted", "graded", "evaluated"],
       default: "submitted",
+    },
+    aiFeedback: {
+      type: String,
+      default: "",
     },
   },
   { timestamps: true }
